@@ -1,4 +1,4 @@
-* * {
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -121,15 +121,25 @@ h1 {
 }
 
 /* ==========================================
-   UPDATED PROFILE IMAGE STYLING
+   ALTERNATING PROFILE IMAGE STYLING
    ========================================== */
 .profile-img {
     width: 100%;
-    max-width: 300px; /* Reduced to ~1/3 size */
+    max-width: 300px;
     height: auto;
     border-radius: var(--space-8);
     display: block;
     margin: var(--space-16) 0 0 var(--space-16); /* Left-aligned with offset */
+    border: 2px solid var(--color-accent-border);
+}
+
+.profile-img-right {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: var(--space-8);
+    display: block;
+    margin: var(--space-16) var(--space-16) 0 auto; /* Right-aligned with offset */
     border: 2px solid var(--color-accent-border);
 }
 
