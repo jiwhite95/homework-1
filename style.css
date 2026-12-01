@@ -1,4 +1,4 @@
-{
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -7,15 +7,21 @@
 :root {
     --font-heading: 'Syne', sans-serif;
     --font-body: 'Inter', sans-serif;
-    --color-bg: #ffeef3;
-    --color-surface: #ffffff;
-    --color-primary: #c82333;
-    --color-primary-light: #ff6f6f;
-    --color-accent-bg: #fff9db;
-    --color-accent-border: #ffde7c;
-    --color-text: #333333;
-    --color-error: #dc2626;
-    --color-error-bg: #fef2f2;
+
+    /* Accessible Dark Purple Palette */
+    --color-bg: #1a0f1d;             /* Deep plum background */
+    --color-surface: #26142c;        /* Dark violet card surface */
+    --color-surface-hover: #321b3b;
+    --color-primary: #d8b4fe;        /* Light lavender accent */
+    --color-primary-bright: #e9d5ff; /* High contrast text heading */
+    --color-accent-bg: #381a42;      /* Medium purple accent card */
+    --color-accent-border: #a855f7;  /* Bright purple border */
+    --color-text: #f3e8ff;           /* Crisp light violet-white text */
+    --color-muted: #cbd5e1;
+    --color-error: #f87171;          /* High contrast error text */
+    --color-error-bg: #450a0a;
+    --color-success: #4ade80;
+    
     --space-8: 8px;
     --space-16: 16px;
     --space-24: 24px;
@@ -36,14 +42,14 @@ h1, h2, h3 {
     font-family: var(--font-heading);
     line-height: 1.2;
     margin-bottom: var(--space-16);
-    color: var(--color-primary);
+    color: var(--color-primary-bright);
 }
 
 header {
     background-color: var(--color-surface);
     padding: var(--space-24) var(--space-16);
     text-align: center;
-    border-bottom: 4px solid var(--color-primary-light);
+    border-bottom: 4px solid var(--color-accent-border);
 }
 
 h1 {
@@ -61,7 +67,7 @@ h1 {
 }
 
 .nav-links a {
-    color: var(--color-primary);
+    color: var(--color-primary-bright);
     text-decoration: none;
     font-weight: bold;
     padding: var(--space-8) var(--space-16);
@@ -70,8 +76,9 @@ h1 {
     transition: all 0.2s ease;
 }
 
-.nav-links a:hover {
-    background-color: var(--color-bg);
+.nav-links a:hover,
+.nav-links a:focus {
+    background-color: var(--color-accent-bg);
     border-color: var(--color-primary);
 }
 
@@ -85,20 +92,16 @@ h1 {
     gap: var(--space-24);
 }
 
-/* ==========================================
-   GESTALT PRINCIPLE 1: PROXIMITY
-   Tight internal padding groups related details together;
-   larger gaps separate distinct cards/elements.
-   ========================================== */
 .card {
     background-color: var(--color-surface);
     border-radius: var(--space-8);
     padding: var(--space-24);
     width: 100%;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     display: flex;
     flex-direction: column;
-    gap: var(--space-16); /* Proximity: related text elements sit closely together */
+    gap: var(--space-16);
+    border-left: 4px solid var(--color-accent-border);
 }
 
 .interests-card {
@@ -110,23 +113,11 @@ h1 {
 }
 
 .interests-card h3 {
-    color: var(--color-primary);
+    color: var(--color-primary-bright);
 }
 
-/* ==========================================
-   GESTALT PRINCIPLE 2: SIMILARITY
-   Consistent pill styling signals that these items 
-   share the same functional category.
-   ========================================== */
-.tag {
-    display: inline-block;
-    background-color: var(--color-bg);
-    color: var(--color-primary);
-    font-size: 0.85rem;
-    font-weight: 600;
-    padding: 0.25rem 0.75rem;
-    border-radius: 999px;
-    border: 1px solid var(--color-primary-light);
+.interests-card ul {
+    margin-left: var(--space-24);
 }
 
 .profile-img {
@@ -136,32 +127,70 @@ h1 {
     border-radius: var(--space-8);
     display: block;
     margin-top: var(--space-16);
+    border: 2px solid var(--color-accent-border);
 }
 
-#mom-life .profile-img {
-    margin-top: var(--space-24);
+/* Dynamic JS Section Toggle Styling */
+.toggle-details-btn {
+    align-self: flex-start;
+    background-color: var(--color-accent-bg);
+    color: var(--color-primary-bright);
+    border: 1px solid var(--color-accent-border);
+    padding: var(--space-8) var(--space-16);
+    border-radius: var(--space-8);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
 }
 
-#about-intro {
-    border-left: 4px solid var(--color-primary-light);
+.toggle-details-btn:hover {
+    background-color: var(--color-accent-border);
+    color: #ffffff;
 }
 
-#hobbies {
-    border-left: 4px solid var(--color-accent-border);
+.toggle-content {
+    display: none;
+    margin-top: var(--space-8);
+    padding-top: var(--space-16);
+    border-top: 1px dashed var(--color-accent-border);
 }
 
-#mom-life {
-    border-left: 4px solid var(--color-primary-light);
+.toggle-content.is-visible {
+    display: block;
 }
 
-/* ==========================================
-   ACCESSIBLE CONTACT FORM STYLES
-   ========================================== */
+/* API Fetch Widget Styling */
+.api-card {
+    background-color: var(--color-accent-bg);
+    border: 2px solid var(--color-accent-border);
+    border-radius: var(--space-8);
+    padding: var(--space-24);
+    margin-top: var(--space-16);
+}
+
+.btn-fetch {
+    background-color: var(--color-accent-border);
+    color: #ffffff;
+    border: none;
+    padding: 0.75rem 1.25rem;
+    font-weight: bold;
+    border-radius: var(--space-8);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    margin-top: var(--space-16);
+}
+
+.btn-fetch:hover {
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+}
+
+/* Contact Form Styles */
 .contact-card {
     background-color: var(--color-surface);
     border-radius: var(--space-8);
     padding: var(--space-24);
-    border-left: 4px solid var(--color-primary-light);
+    border-left: 4px solid var(--color-accent-border);
 }
 
 .form-group,
@@ -173,13 +202,12 @@ h1 {
 }
 
 .form-fieldset {
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--color-accent-border);
     border-radius: var(--space-8);
     padding: var(--space-16);
 }
 
-legend,
-label {
+legend, label {
     font-weight: 600;
     color: var(--color-text);
 }
@@ -198,20 +226,20 @@ input[type="text"],
 input[type="email"],
 textarea {
     padding: 0.75rem;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--color-accent-border);
     border-radius: var(--space-8);
     font-size: 1rem;
     font-family: var(--font-body);
+    background-color: #150b18;
+    color: var(--color-text);
 }
 
-/* Accessible Keyboard Focus States */
 input:focus,
 textarea:focus {
-    outline: 3px solid var(--color-primary-light);
+    outline: 3px solid var(--color-primary);
     outline-offset: 2px;
 }
 
-/* Accessible Error States */
 input[aria-invalid="true"],
 textarea[aria-invalid="true"] {
     border: 2px solid var(--color-error);
@@ -225,20 +253,29 @@ textarea[aria-invalid="true"] {
     min-height: 1.2rem;
 }
 
+.status-message {
+    font-weight: bold;
+    margin-top: var(--space-16);
+}
+
+.status-message.success {
+    color: var(--color-success);
+}
+
 .btn-submit {
     background-color: var(--color-primary);
-    color: var(--color-surface);
+    color: var(--color-bg);
     border: none;
     padding: 0.75rem 1.5rem;
     font-weight: bold;
     border-radius: var(--space-8);
     cursor: pointer;
     font-family: var(--font-heading);
-    transition: background-color 0.2s ease;
+    transition: all 0.2s ease;
 }
 
 .btn-submit:hover {
-    background-color: #a51d29;
+    background-color: var(--color-primary-bright);
 }
 
 footer {
@@ -246,66 +283,20 @@ footer {
     padding: var(--space-24);
     background-color: var(--color-surface);
     margin-top: var(--space-32);
-    border-top: 2px solid var(--color-bg);
+    border-top: 2px solid var(--color-accent-border);
 }
 
 @media (min-width: 768px) {
     header {
         padding: var(--space-32) var(--space-24);
     }
-
     .nav-links {
         gap: var(--space-32);
     }
-
     .page-layout {
         padding: 0 var(--space-24);
     }
-
     .card, .contact-card {
         padding: var(--space-32);
-    }
-}
-
-@media (min-width: 1200px) {
-    .page-layout {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-template-areas: 
-            "about hobbies"
-            "momlife momlife"
-            "contact contact";
-        gap: var(--space-24);
-        padding: 0;
-    }
-
-    #about-intro {
-        grid-area: about;
-    }
-
-    #hobbies {
-        grid-area: hobbies;
-    }
-
-    #mom-life {
-        grid-area: momlife;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: var(--space-24);
-    }
-
-    #mom-life .mom-life-text {
-        flex: 1;
-    }
-
-    #mom-life .profile-img {
-        flex: 1;
-        margin-top: 0;
-        max-width: 400px;
-    }
-
-    .contact-card {
-        grid-area: contact;
     }
 }

@@ -1,56 +1,140 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("contact-form");
+    // ====================================================
+    // 1. DOM INTERACTION (Show/Hide Details Toggle)
+    // ====================================================
+    const toggleBtns = document.querySelectorAll(".toggle-details-btn");
 
-  if (!form) return;
+    toggleBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const content = btn.nextElementSibling;
+            if (!content) return;
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault(); // Prevents page reload
+            const isVisible = content.classList.contains("is-visible");
 
-    // Grab inputs matching your exact about.html IDs
-    const nameInput = document.getElementById("full-name");
-    const emailInput = document.getElementById("email");
-    const messageInput = document.getElementById("message");
+            if (isVisible) {
+                content.classList.remove("is-visible");
+                btn.textContent = btn.textContent.replace("Hide", "Show").replace("Read My", "Show My");
+                btn.setAttribute("aria-expanded", "false");
+            } else {
+                content.classList.add("is-visible");
+                btn.textContent = btn.textContent.replace("Show", "Hide").replace("Read My", "Hide My");
+                btn.setAttribute("aria-expanded", "true");
+            }
+        });
+    });
 
-    // Grab ARIA live error/status spans
-    const nameError = document.getElementById("name-error");
-    const emailError = document.getElementById("email-error");
-    const messageError = document.getElementById("message-error");
-    const formStatus = document.getElementById("form-status");
+    // ====================================================
+    // 2. ACCESSIBLE FORM VALIDATION (about.html)
+    // ====================================================
+    const form = document.getElementById("contact-form");
 
-    // Clear previous messages
-    nameError.textContent = "";
-    emailError.textContent = "";
-    messageError.textContent = "";
-    formStatus.textContent = "";
+    if (form) {
+        const nameInput = document.getElementById("full-name");
+        const emailInput = document.getElementById("email");
+        const messageInput = document.getElementById("message");
 
-    let isValid = true;
+        const nameError = document.getElementById("name-error");
+        const emailError = document.getElementById("email-error");
+        const messageError = document.getElementById("message-error");
+        const formStatus = document.getElementById("form-status");
 
-    // Validate Full Name
-    if (!nameInput.value.trim()) {
-      nameError.textContent = "Please enter your full name.";
-      isValid = false;
+        // Real-time error clearing helper
+        const clearFieldError = (input, errorSpan) => {
+            input.removeAttribute("aria-invalid");
+            errorSpan.textContent = "";
+        };
+
+        if (nameInput && nameError) {
+            nameInput.addEventListener("input", () => clearFieldError(nameInput, nameError));
+        }
+        if (emailInput && emailError) {
+            emailInput.addEventListener("input", () => clearFieldError(emailInput, emailError));
+        }
+        if (messageInput && messageError) {
+            messageInput.addEventListener("input", () => clearFieldError(messageInput, messageError));
+        }
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault(); // Prevents page reload
+
+            // Reset statuses
+            if (nameError) nameError.textContent = "";
+            if (emailError) emailError.textContent = "";
+            if (messageError) messageError.textContent = "";
+            if (formStatus) {
+                formStatus.textContent = "";
+                formStatus.className = "status-message";
+            }
+
+            let isValid = true;
+
+            // Validate Full Name
+            if (!nameInput.value.trim()) {
+                nameInput.setAttribute("aria-invalid", "true");
+                nameError.textContent = "Please enter your full name.";
+                isValid = false;
+            }
+
+            // Validate Email
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailInput.value.trim()) {
+                emailInput.setAttribute("aria-invalid", "true");
+                emailError.textContent = "Please enter your email address.";
+                isValid = false;
+            } else if (!emailPattern.test(emailInput.value.trim())) {
+                emailInput.setAttribute("aria-invalid", "true");
+                emailError.textContent = "Please enter a valid email address (e.g. name@example.com).";
+                isValid = false;
+            }
+
+            // Validate Message
+            if (!messageInput.value.trim()) {
+                messageInput.setAttribute("aria-invalid", "true");
+                messageError.textContent = "Please enter a message before submitting.";
+                isValid = false;
+            }
+
+            // Success Output
+            if (isValid) {
+                formStatus.classList.add("success");
+                formStatus.textContent = "Thank you! Your message has been sent successfully.";
+                form.reset();
+            }
+        });
     }
 
-    // Validate Email
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailInput.value.trim()) {
-      emailError.textContent = "Please enter your email address.";
-      isValid = false;
-    } else if (!emailPattern.test(emailInput.value.trim())) {
-      emailError.textContent = "Please enter a valid email address.";
-      isValid = false;
-    }
+    // ====================================================
+    // 3. API FETCH WITH ERROR HANDLING (projects.html)
+    // ====================================================
+    const fetchBtn = document.getElementById("fetch-api-btn");
+    const quoteText = document.getElementById("api-quote");
+    const quoteAuthor = document.getElementById("api-author");
 
-    // Validate Message
-    if (!messageInput.value.trim()) {
-      messageError.textContent = "Please enter a message before sending.";
-      isValid = false;
-    }
+    if (fetchBtn && quoteText) {
+        fetchBtn.addEventListener("click", () => {
+            quoteText.textContent = "Fetching live advice from API...";
+            if (quoteAuthor) quoteAuthor.textContent = "";
 
-    // Show confirmation if everything is valid
-    if (isValid) {
-      formStatus.textContent = "Thank you! Your message has been sent.";
-      form.reset();
+            fetch("https://api.adviceslip.com/advice")
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then((data) => {
+                    if (data && data.slip && data.slip.advice) {
+                        quoteText.textContent = `"${data.slip.advice}"`;
+                        if (quoteAuthor) quoteAuthor.textContent = "— Advice Slip API";
+                    } else {
+                        throw new Error("Invalid payload structure received.");
+                    }
+                })
+                .catch((error) => {
+                    console.error("Fetch Error:", error);
+                    quoteText.textContent = "Unable to load live advice. Please check your network connection and try again.";
+                    if (quoteAuthor) quoteAuthor.textContent = "";
+                });
+        });
     }
-  });
 });

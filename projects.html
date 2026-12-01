@@ -22,38 +22,55 @@
     </header>
 
     <main class="page-layout">
+        <!-- Tech Projects Section -->
         <section id="about-intro" class="card">
-            <h2>Web Development & Tech</h2>
-            <p>Building this portfolio has been an exciting journey into web development. Combining HTML5 semantic structure with responsive CSS3 layouts allows me to bring creative ideas to life on the screen.</p>
+            <h2>Web Development & Technical Skill Building</h2>
+            <p>Building this portfolio represents my foundation in modern web development. Combining HTML5 semantic structure, dark-mode CSS accessibility, and clean JavaScript allows me to construct secure, accessible web interfaces.</p>
+            
             <article class="interests-card">
-                <h3>What I'm Learning</h3>
+                <h3>Technical Core Competencies</h3>
                 <ul>
-                    <li>Semantic HTML structure and accessible markup</li>
-                    <li>Responsive CSS styling, Flexbox, and Grid layouts</li>
-                    <li>Designing mobile-first layouts across multiple viewports</li>
+                    <li>Semantic HTML5 & Accessible WCAG Form Controls</li>
+                    <li>Responsive CSS Flexbox/Grid in Dark Purple Theme</li>
+                    <li>JavaScript DOM Manipulation & Asynchronous Fetch API</li>
+                    <li>Foundational Network Security Concepts & Threat Awareness</li>
                 </ul>
             </article>
+
+            <button class="toggle-details-btn" aria-expanded="false">Show Security Roadmap</button>
+            <div class="toggle-content">
+                <p><strong>Next Up:</strong> Hands-on lab work in log analysis, vulnerability scanning, and preparing for Security+ certification milestones.</p>
+            </div>
         </section>
 
+        <!-- Writing & Creative Projects Section -->
         <section id="hobbies" class="card">
-            <h2>Books, Music & Creativity</h2>
-            <p>In between coding sessions and family time, I love immersing myself in things that spark creativity and relaxation. Whether it is getting lost in a great book or listening to music to find my rhythm, these moments keep me grounded.</p>
+            <h2>Creative Writing & Author Aspirations</h2>
+            <p>In addition to tech, I actively draft original long-form fiction. Storytelling requires world-building, character arcs, and structural discipline—skills that mirror the organization needed in cybersecurity analysis.</p>
+            
             <article class="interests-card">
-                <h3>Favorite Ways to Unwind</h3>
+                <h3>Current Creative Projects</h3>
                 <ul>
-                    <li>Getting lost in a captivating book</li>
-                    <li>Listening to music and finding inspiration</li>
-                    <li>Continuously exploring new topics and expanding my worldview</li>
+                    <li><strong>Fiction Manuscript in Development:</strong> Developing character-driven narrative arcs.</li>
+                    <li><strong>World & Plot Outlining:</strong> Researching suspense, thriller, and drama themes.</li>
                 </ul>
             </article>
         </section>
 
-        <section id="mom-life" class="card">
-            <h2>The Heart Behind It All</h2>
-            <p>Being a mom of two and a dedicated student means every line of code I write and every late-night study session is driven by purpose. Balancing family and education takes intention and grit, and building a brighter future for my kids is my biggest motivation.</p>
+        <!-- Live API Integration Section (JS Bonus) -->
+        <section class="card">
+            <h2>Live Tech & Security Advice (API Fetch)</h2>
+            <p>Click the button below to retrieve live motivational & analytical advice loaded via an asynchronous JavaScript `fetch()` request.</p>
+            
+            <div class="api-card">
+                <p id="api-quote"><em>Click "Fetch Advice" below to load live data...</em></p>
+                <p id="api-author" style="font-weight: bold; margin-top: 8px;"></p>
+                <button id="fetch-api-btn" class="btn-fetch">Fetch Advice</button>
+            </div>
         </section>
     </main>
 
     <footer>Created by Jiya White.</footer>
+    <script src="script.js"></script>
 </body>
 </html>

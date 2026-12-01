@@ -24,14 +24,19 @@
     <main class="page-layout">
         <!-- About Section Card -->
         <section class="card" id="about-intro">
-            <h2>About My Journey</h2>
-            <p>Balancing coursework, personal growth, and being a dedicated mom to my two children is at the heart of everything I do. Every step I take is driven by the desire to build a bright and secure future for my family.</p>
+            <h2>About My Journey & Vision</h2>
+            <p>My journey spans technology, creative writing, and dedicated personal ambition. As an aspiring Cybersecurity Analyst, I am working through technical foundations in networking, command line environments, and security architecture.</p>
+            <p>Beyond IT, writing is a foundational pillar of who I am. Crafting stories lets me explore intricate themes and build long-form books. Combined with a deep love for music—from 90s/2000s R&B smooth vocals to country storytelling—I value creativity just as much as technical expertise.</p>
+            <p>Through all of this, being a dedicated mother to my two children remains my greatest priority, providing daily inspiration to reach higher goals.</p>
+
+            <!-- Image Slot #3 (About Page) -->
+            <img src="IMG_about_books.jpg" alt="Books, notebooks, and study resources arranged on a table" class="profile-img">
         </section>
 
         <!-- Accessible Contact Form Card -->
         <section class="card contact-card" aria-labelledby="contact-heading">
             <h2 id="contact-heading">Get in Touch</h2>
-            <p>Have a question, collaboration idea, or want to connect? Send a message below.</p>
+            <p>Have a question, collaboration idea, or want to talk tech, writing, or music? Send a message below.</p>
 
             <form id="contact-form" novalidate>
                 <!-- Name Field -->
@@ -73,7 +78,7 @@
 
                     <div class="radio-option">
                         <input type="radio" id="reason-collab" name="reason" value="collab" />
-                        <label for="reason-collab">Collaboration / Project</label>
+                        <label for="reason-collab">Cybersecurity / Writing Collaboration</label>
                     </div>
                 </fieldset>
 
@@ -92,14 +97,12 @@
                 </div>
 
                 <button type="submit" class="btn-submit">Send Message</button>
-                <p id="form-status" role="status" aria-live="polite"></p>
+                <p id="form-status" class="status-message" role="status" aria-live="polite"></p>
             </form>
         </section>
     </main>
 
     <footer>Built with accessibility and care.</footer>
-
-    <!-- JavaScript connection to handle form submission without page jumps -->
     <script src="script.js"></script>
 </body>
 </html>
