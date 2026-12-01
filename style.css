@@ -9,19 +9,19 @@
     --font-body: 'Inter', sans-serif;
 
     /* Accessible Dark Purple Palette */
-    --color-bg: #1a0f1d;
-    --color-surface: #26142c;
+    --color-bg: #1a0f1d;             /* Deep plum background */
+    --color-surface: #26142c;        /* Dark violet card surface */
     --color-surface-hover: #321b3b;
-    --color-primary: #d8b4fe;
-    --color-primary-bright: #e9d5ff;
-    --color-accent-bg: #381a42;
-    --color-accent-border: #a855f7;
-    --color-text: #f3e8ff;
+    --color-primary: #d8b4fe;        /* Light lavender accent */
+    --color-primary-bright: #e9d5ff; /* High contrast text heading */
+    --color-accent-bg: #381a42;      /* Medium purple accent card */
+    --color-accent-border: #a855f7;  /* Bright purple border */
+    --color-text: #f3e8ff;           /* Crisp light violet-white text */
     --color-muted: #cbd5e1;
-    --color-error: #f87171;
+    --color-error: #f87171;          /* High contrast error text */
     --color-error-bg: #450a0a;
     --color-success: #4ade80;
-
+    
     --space-8: 8px;
     --space-16: 16px;
     --space-24: 24px;
@@ -33,6 +33,8 @@ body {
     line-height: 1.6;
     background-color: var(--color-bg);
     color: var(--color-text);
+    margin: 0;
+    padding: 0;
     overflow-x: hidden;
 }
 
@@ -56,8 +58,8 @@ h1 {
 
 .nav-links {
     list-style: none;
-    margin: var(--space-16) 0 0 0;
     padding: 0;
+    margin: var(--space-16) 0 0 0;
     display: flex;
     justify-content: center;
     gap: var(--space-16);
@@ -118,28 +120,30 @@ h1 {
     margin-left: var(--space-24);
 }
 
-/* Alternating Profile Images */
+/* ==========================================
+   ALTERNATING PROFILE IMAGE STYLING
+   ========================================== */
 .profile-img {
-    width: 220px;
-    max-width: 100%;
+    width: 100%;
+    max-width: 300px;
     height: auto;
     border-radius: var(--space-8);
     display: block;
-    margin: var(--space-16) 0 0 var(--space-16);
+    margin: var(--space-16) 0 0 var(--space-16); /* Left-aligned with offset */
     border: 2px solid var(--color-accent-border);
 }
 
 .profile-img-right {
-    width: 220px;
-    max-width: 100%;
+    width: 100%;
+    max-width: 300px;
     height: auto;
     border-radius: var(--space-8);
     display: block;
-    margin: var(--space-16) var(--space-16) 0 auto;
+    margin: var(--space-16) var(--space-16) 0 auto; /* Right-aligned with offset */
     border: 2px solid var(--color-accent-border);
 }
 
-/* Toggle Button & Content */
+/* Dynamic JS Section Toggle Styling */
 .toggle-details-btn {
     align-self: flex-start;
     background-color: var(--color-accent-bg);
@@ -168,7 +172,7 @@ h1 {
     display: block;
 }
 
-/* API Widget */
+/* API Fetch Widget Styling */
 .api-card {
     background-color: var(--color-accent-bg);
     border: 2px solid var(--color-accent-border);
@@ -194,7 +198,7 @@ h1 {
     color: var(--color-bg);
 }
 
-/* Form & Inputs */
+/* Contact Form Styles */
 .contact-card {
     background-color: var(--color-surface);
     border-radius: var(--space-8);
@@ -249,11 +253,6 @@ textarea:focus {
     outline-offset: 2px;
 }
 
-input.is-typing,
-textarea.is-typing {
-    border-color: var(--color-primary-bright);
-}
-
 input[aria-invalid="true"],
 textarea[aria-invalid="true"] {
     border: 2px solid var(--color-error);
@@ -290,37 +289,6 @@ textarea[aria-invalid="true"] {
 
 .btn-submit:hover {
     background-color: var(--color-primary-bright);
-}
-
-/* Dynamic List */
-.dynamic-list {
-    list-style: none;
-    padding: 0;
-    margin-top: var(--space-8);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-}
-
-.dynamic-list-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-8);
-    padding: var(--space-8) var(--space-16);
-    border-radius: var(--space-8);
-    background-color: #150b18;
-    border: 1px solid var(--color-accent-border);
-}
-
-.remove-item-btn {
-    background-color: var(--color-accent-bg);
-    color: var(--color-primary-bright);
-    border: 1px solid var(--color-accent-border);
-    padding: 0.25rem 0.6rem;
-    border-radius: var(--space-8);
-    cursor: pointer;
-    font-size: 0.875rem;
 }
 
 footer {
