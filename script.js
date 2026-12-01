@@ -24,9 +24,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ====================================================
-    // 2. ACCESSIBLE FORM VALIDATION (about.html)
+    // 2. ACCESSIBLE FORM VALIDATION & LIVE INPUT STYLING
     // ====================================================
     const form = document.getElementById("contact-form");
+
+    // Real-time CSS style change while typing in any text/email/textarea input
+    const liveInputs = document.querySelectorAll("input[type='text'], input[type='email'], textarea");
+    liveInputs.forEach((field) => {
+        field.addEventListener("input", () => {
+            if (field.value.trim().length > 0) {
+                field.classList.add("is-typing");
+            } else {
+                field.classList.remove("is-typing");
+            }
+        });
+    });
 
     if (form) {
         const nameInput = document.getElementById("full-name");
@@ -38,7 +50,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const messageError = document.getElementById("message-error");
         const formStatus = document.getElementById("form-status");
 
-        // Real-time error clearing helper
         const clearFieldError = (input, errorSpan) => {
             input.removeAttribute("aria-invalid");
             errorSpan.textContent = "";
@@ -55,9 +66,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         form.addEventListener("submit", (e) => {
-            e.preventDefault(); // Prevents page reload
+            e.preventDefault();
 
-            // Reset statuses
             if (nameError) nameError.textContent = "";
             if (emailError) emailError.textContent = "";
             if (messageError) messageError.textContent = "";
@@ -68,14 +78,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             let isValid = true;
 
-            // Validate Full Name
             if (!nameInput.value.trim()) {
                 nameInput.setAttribute("aria-invalid", "true");
                 nameError.textContent = "Please enter your full name.";
                 isValid = false;
             }
 
-            // Validate Email
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailInput.value.trim()) {
                 emailInput.setAttribute("aria-invalid", "true");
@@ -87,24 +95,69 @@ document.addEventListener("DOMContentLoaded", () => {
                 isValid = false;
             }
 
-            // Validate Message
             if (!messageInput.value.trim()) {
                 messageInput.setAttribute("aria-invalid", "true");
                 messageError.textContent = "Please enter a message before submitting.";
                 isValid = false;
             }
 
-            // Success Output
             if (isValid) {
                 formStatus.classList.add("success");
                 formStatus.textContent = "Thank you! Your message has been sent successfully.";
                 form.reset();
+                liveInputs.forEach((field) => field.classList.remove("is-typing"));
             }
         });
     }
 
     // ====================================================
-    // 3. API FETCH WITH ERROR HANDLING (projects.html)
+    // 3. DYNAMIC LIST (createElement, appendChild & remove)
+    // ====================================================
+    const milestoneInput = document.getElementById("milestone-input");
+    const addMilestoneBtn = document.getElementById("add-milestone-btn");
+    const milestoneList = document.getElementById("milestone-list");
+
+    if (milestoneInput && addMilestoneBtn && milestoneList) {
+        const addMilestoneItem = () => {
+            const text = milestoneInput.value.trim();
+            if (!text) return;
+
+            const listItem = document.createElement("li");
+            listItem.className = "dynamic-list-item";
+
+            const itemText = document.createElement("span");
+            itemText.textContent = text;
+
+            const removeBtn = document.createElement("button");
+            removeBtn.type = "button";
+            removeBtn.className = "remove-item-btn";
+            removeBtn.textContent = "Remove";
+            removeBtn.setAttribute("aria-label", `Remove ${text}`);
+            removeBtn.addEventListener("click", () => {
+                listItem.remove();
+            });
+
+            listItem.appendChild(itemText);
+            listItem.appendChild(removeBtn);
+            milestoneList.appendChild(listItem);
+
+            milestoneInput.value = "";
+            milestoneInput.classList.remove("is-typing");
+            milestoneInput.focus();
+        };
+
+        addMilestoneBtn.addEventListener("click", addMilestoneItem);
+
+        milestoneInput.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                addMilestoneItem();
+            }
+        });
+    }
+
+    // ====================================================
+    // 4. API FETCH WITH ERROR HANDLING (projects.html)
     // ====================================================
     const fetchBtn = document.getElementById("fetch-api-btn");
     const quoteText = document.getElementById("api-quote");
